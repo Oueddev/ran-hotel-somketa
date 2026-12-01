@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAN Hôtel Somketa — Ouagadougou</title>
+<meta name="description" content="RAN Hôtel Somketa, Ouagadougou : 80 chambres, piscine, restaurant, jardin. Avenue de la Nation. Réservation par WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --olive:#2F3B2A; --olive-2:#3C4A35; --sable:#E9DFC9; --sable-2:#DCD0B4;
+  --terre:#C4552F; --encre:#171712; --blanc:#FBF8F1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--blanc);color:var(--encre);font-family:'DM Sans',system-ui,sans-serif;font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1.05}
+.rail{position:fixed;left:0;top:0;bottom:0;width:64px;background:var(--olive);z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 0}
+.rail .mark{writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.34em;font-size:10px;text-transform:uppercase;color:var(--sable-2)}
+.rail nav{display:flex;flex-direction:column;gap:26px}
+.rail nav a{font-size:11px;letter-spacing:.16em;color:var(--sable);opacity:.55;transition:.25s}
+.rail nav a:hover{opacity:1;color:var(--terre)}
+main{margin-left:64px}
+.hero{display:grid;grid-template-columns:1.02fr .98fr;min-height:88vh;background:var(--olive)}
+.hero-txt{padding:clamp(28px,5vw,84px);display:flex;flex-direction:column;justify-content:center;color:var(--sable);position:relative}
+.kicker{display:inline-flex;align-items:center;gap:12px;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--sable-2);margin-bottom:26px}
+.kicker::before{content:"";width:34px;height:1px;background:var(--terre)}
+.hero h1{font-size:clamp(44px,6.4vw,92px);letter-spacing:-.015em}
+.hero h1 em{font-style:italic;color:var(--terre)}
+.hero p{margin-top:26px;max-width:34ch;font-weight:300;color:#D8D2C0}
+.hero-facts{display:flex;gap:34px;margin-top:44px;flex-wrap:wrap}
+.hero-facts b{display:block;font-family:'DM Serif Display',serif;font-size:30px;color:var(--blanc)}
+.hero-facts span{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#A9AE9B}
+.hero-img{position:relative;overflow:hidden}
+.hero-img img{filter:saturate(.92)}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(47,59,42,.55),transparent 38%)}
+.badge{position:absolute;right:26px;bottom:26px;background:var(--blanc);color:var(--encre);padding:14px 20px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;z-index:2}
+section{padding:clamp(56px,8vw,116px) clamp(24px,5vw,76px)}
+.lede{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:end}
+.lede h2{font-size:clamp(34px,4.4vw,62px);max-width:16ch}
+.lede h2 span{color:var(--terre)}
+.lede p{font-weight:300;max-width:44ch;color:#3A3A32}
+.numstrip{display:grid;grid-template-columns:repeat(4,1fr);background:var(--sable);margin-top:clamp(34px,5vw,64px)}
+.numstrip div{padding:32px 26px;border-right:1px solid rgba(0,0,0,.1)}
+.numstrip div:last-child{border-right:0}
+.numstrip b{display:block;font-family:'DM Serif Display',serif;font-size:clamp(34px,4vw,52px);color:var(--olive)}
+.numstrip span{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#6B6A5C}
+.plates{background:var(--sable)}
+.plates .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2.4vw,34px);margin-top:clamp(32px,4vw,54px)}
+.plate{background:var(--blanc);padding:14px 14px 20px}
+.plate figure{aspect-ratio:4/3;overflow:hidden;background:var(--sable-2)}
+.plate figcaption{padding-top:16px;display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.plate figcaption b{font-family:'DM Serif Display',serif;font-size:19px;font-weight:400}
+.plate figcaption em{font-style:normal;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--terre)}
+.plate p{font-size:13.5px;font-weight:300;color:#4A4A40;margin-top:8px;max-width:40ch}
+.rooms{padding-left:0;padding-right:0}
+.rooms .head{padding:0 clamp(24px,5vw,76px) clamp(28px,4vw,46px)}
+.rooms .head h2{font-size:clamp(34px,4.4vw,62px)}
+.row{display:grid;grid-template-columns:90px 1fr 1fr 220px;gap:clamp(16px,3vw,44px);align-items:center;padding:clamp(22px,3vw,34px) clamp(24px,5vw,76px);border-top:1px solid rgba(0,0,0,.12)}
+.row:last-child{border-bottom:1px solid rgba(0,0,0,.12)}
+.row .idx{font-family:'DM Serif Display',serif;font-size:26px;color:var(--terre)}
+.row h3{font-size:clamp(22px,2.4vw,30px)}
+.row p{font-size:14px;font-weight:300;color:#4A4A40}
+.row .price{text-align:right;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B6A5C}
+.row .price b{display:block;font-family:'DM Serif Display',serif;font-size:17px;letter-spacing:0;text-transform:none;color:var(--encre);margin-top:4px}
+.strip{display:flex;gap:12px;overflow-x:auto;padding:clamp(20px,3vw,34px) clamp(24px,5vw,76px);background:var(--olive);scrollbar-width:thin}
+.strip figure{flex:0 0 clamp(230px,30vw,340px);aspect-ratio:3/2;overflow:hidden}
+.contact{background:var(--encre);color:var(--sable);display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px)}
+.contact h2{font-size:clamp(32px,4vw,56px);color:var(--blanc)}
+.contact h2 em{font-style:italic;color:var(--terre)}
+.contact .info{margin-top:30px;display:grid;gap:18px;font-weight:300;font-size:15px}
+.contact .info b{display:block;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#8D9280;font-weight:500;margin-bottom:4px}
+.contact a.tel{font-family:'DM Serif Display',serif;font-size:clamp(26px,3vw,38px);color:var(--blanc)}
+.cta{align-self:center;justify-self:end;text-align:right}
+.btn{display:inline-block;background:var(--terre);color:var(--blanc);padding:20px 34px;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;transition:.25s}
+.btn:hover{background:var(--blanc);color:var(--encre)}
+.cta small{display:block;margin-top:16px;font-size:12px;color:#8D9280;font-weight:300;max-width:32ch;margin-left:auto}
+footer{padding:26px clamp(24px,5vw,76px);background:var(--sable);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5C5B4E}
+@media(max-width:900px){
+  .rail{display:none}main{margin-left:0}
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-img{height:56vh}
+  .lede{grid-template-columns:1fr}
+  .numstrip{grid-template-columns:repeat(2,1fr)}
+  .numstrip div:nth-child(2){border-right:0}
+  .plates .grid{grid-template-columns:1fr}
+  .row{grid-template-columns:56px 1fr;grid-template-areas:"i t" "i p" "i r"}
+  .row .idx{grid-area:i}
+  .row .price{text-align:left;grid-area:r}
+  .contact{grid-template-columns:1fr}
+  .cta{justify-self:start;text-align:left}
+  .cta small{margin-left:0}
+}
+</style>
+</head>
+<body>
+<div class="rail">
+  <div class="mark">RAN Somketa · Ouagadougou</div>
+  <nav>
+    <a href="#domaine">I</a><a href="#maisons">II</a><a href="#chambres">III</a><a href="#contact">IV</a>
+  </nav>
+  <div class="mark">01 BP 1808</div>
+</div>
+<main>
+<header class="hero">
+  <div class="hero-txt">
+    <div class="kicker">Hôtel 3 étoiles · Avenue de la Nation</div>
+    <h1>RAN<br><em>Somketa</em></h1>
+    <p>Quatre-vingts chambres, une piscine et un jardin au centre de Ouagadougou. Un hôtel d'affaires et de passages, à dix minutes du plateau.</p>
+    <div class="hero-facts">
+      <div><b>80</b><span>chambres</span></div>
+      <div><b>3★</b><span>catégorie</span></div>
+      <div><b>Piscine</b><span>& garden</span></div>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img src="img/hero.jpg" alt="Bungalows du jardin, RAN Hôtel Somketa">
+    <div class="badge">Ouagadougou · Burkina Faso</div>
+  </div>
+</header>
+
+<section id="domaine">
+  <div class="lede">
+    <h2>Un jardin<br>dans la <span>ville</span>.</h2>
+    <p>Le RAN Somketa s'étend sur un domaine arboré : un bâtiment principal, des bungalows de jardin plus calmes, une piscine et une terrasse où le petit-déjeuner se prend dehors. Les chambres sont climatisées, avec télévision satellite, réfrigérateur et Wi-Fi.</p>
+  </div>
+  <div class="numstrip">
+    <div><b>80</b><span>chambres</span></div>
+    <div><b>6</b><span>suites</span></div>
+    <div><b>3</b><span>catégories</span></div>
+    <div><b>24h</b><span>réception</span></div>
+  </div>
+</section>
+
+<section class="plates" id="maisons">
+  <div class="lede">
+    <h2>Les <span>espaces</span></h2>
+    <p>Bungalows de jardin, terrasse, restaurant et piscine : le domaine se visite comme une petite maison de campagne, à cinq minutes du centre.</p>
+  </div>
+  <div class="grid">
+    <div class="plate">
+      <figure><img src="img/p3.jpg" alt="Bungalow du jardin"></figure>
+      <figcaption><b>Les bungalows</b><em>Jardin</em></figcaption>
+      <p>Des chambres indépendantes, à l'écart de la route, réputées pour leur calme.</p>
+    </div>
+    <div class="plate">
+      <figure><img src="img/terrasse.jpg" alt="Terrasse du petit-déjeuner"></figure>
+      <figcaption><b>La terrasse</b><em>Petit-déjeuner</em></figcaption>
+      <p>Le matin, le service se fait dehors, sous les arbres.</p>
+    </div>
+    <div class="plate">
+      <figure><img src="img/resto.jpg" alt="Restaurant de l'hôtel"></figure>
+      <figcaption><b>Le restaurant</b><em>Cuisine</em></figcaption>
+      <p>Carte locale et internationale, service en salle et au bord de la piscine.</p>
+    </div>
+    <div class="plate">
+      <figure><img src="img/outside.jpg" alt="Façade et entrée de l'hôtel"></figure>
+      <figcaption><b>L'entrée</b><em>Avenue de la Nation</em></figcaption>
+      <p>Un accès direct depuis l'avenue, avec parking dans l'enceinte.</p>
+    </div>
+  </div>
+</section>
+
+<section class="rooms" id="chambres">
+  <div class="head"><h2>Les chambres</h2></div>
+  <div class="row">
+    <div class="idx">01</div>
+    <h3>Single</h3>
+    <p>Une personne, lit simple, climatisation, télévision satellite, réfrigérateur, salle de bain privée.</p>
+    <div class="price">Tarif<b>Sur demande</b></div>
+  </div>
+  <div class="row">
+    <div class="idx">02</div>
+    <h3>Double</h3>
+    <p>Deux personnes, grand lit, même équipement. Chambres en bâtiment ou en bungalow de jardin.</p>
+    <div class="price">Tarif<b>Sur demande</b></div>
+  </div>
+  <div class="row">
+    <div class="idx">03</div>
+    <h3>Twin &amp; familiale</h3>
+    <p>Deux lits séparés ou configuration familiale, pour les séjours à plusieurs.</p>
+    <div class="price">Tarif<b>Sur demande</b></div>
+  </div>
+</section>
+
+<div class="strip">
+  <figure><img src="img/chambre-1.jpg" alt="Chambre climatisée avec télévision satellite"></figure>
+  <figure><img src="img/p1.jpg" alt="Intérieur de l'hôtel"></figure>
+  <figure><img src="img/chambre-2.jpg" alt="Chambre en bungalow de jardin"></figure>
+  <figure><img src="img/p4.jpg" alt="Vue du domaine"></figure>
+  <figure><img src="img/p2.jpg" alt="Espace de l'hôtel"></figure>
+</div>
+
+<section class="contact" id="contact">
+  <div>
+    <h2>Écrire,<br><em>réserver</em>.</h2>
+    <div class="info">
+      <div><b>Téléphone &amp; WhatsApp</b><a class="tel" href="tel:+22672700303">+226 72 70 03 03</a></div>
+      <div><b>Adresse</b>Avenue de la Nation<br>01 BP 1808, Ouagadougou</div>
+      <div><b>Repère</b>Plus code 9FCF+6M · réception 24h/24</div>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="btn" href="https://wa.me/22672700303?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20une%20chambre%20au%20RAN%20H%C3%B4tel%20Somketa." target="_blank" rel="noopener">Demander une chambre</a>
+    <small>Votre demande part directement sur le WhatsApp de l'hôtel. Aucune commission, aucun intermédiaire.</small>
+  </div>
+</section>
+
+<footer>
+  <span>RAN Hôtel Somketa · Ouagadougou</span>
+  <span>Maquette non officielle, réalisée sans engagement</span>
+</footer>
+</main>
+</body>
+</html>
